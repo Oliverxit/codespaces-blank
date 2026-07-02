@@ -3,19 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% block titulo %}Catálogo de Filmes{% endblock %}</title>
+  <title>{% block titulo %}Catálogo de Jogos{% endblock %}</title>
   <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
+
   <header class="topo">
-    <h1>🎬 Catálogo de Filmes</h1>
+    <h1>🎮 Catálogo de Jogos</h1>
+
     <nav>
-      <a href="/filmes">Início</a>
-      <a href="/filmes/novo">+ Novo filme</a>
+      <a href="/jogos">Início</a>
+      <a href="/jogos/novo">+ Novo Jogo</a>
     </nav>
   </header>
+
   <main class="container">
-    {% block conteudo %}{% endblock %}   <!-- as outras páginas entram aqui -->
+    {% block conteudo %}{% endblock %}
   </main>
+
 </body>
 </html>

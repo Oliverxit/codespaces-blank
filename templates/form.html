@@ -2,33 +2,48 @@
 
 {% block conteudo %}
 <form class="formulario" method="post"
-      action="{% if filme %}/filmes/{{ filme.id }}/editar{% else %}/filmes{% endif %}">
+      action="{% if jogo %}/jogos/{{ jogo.id }}/editar{% else %}/jogos{% endif %}">
+
   <label>Título
-    <input type="text" name="titulo" value="{{ filme.titulo if filme else '' }}" required>
+    <input type="text" name="titulo" value="{{ jogo.titulo if jogo else '' }}" required>
   </label>
-  <label>Diretor
-    <input type="text" name="diretor" value="{{ filme.diretor if filme else '' }}" required>
+
+  <label>Desenvolvedora
+    <input type="text" name="desenvolvedora" value="{{ jogo.desenvolvedora if jogo else '' }}" required>
   </label>
-  <label>Ano
-    <input type="number" name="ano" value="{{ filme.ano if filme else '' }}" required>
+
+  <label>Ano de lançamento
+    <input type="number" name="ano" value="{{ jogo.ano if jogo else '' }}" required>
   </label>
+
+  <label>Plataforma
+    <input type="text" name="plataforma" value="{{ jogo.plataforma if jogo else '' }}" required>
+  </label>
+
   <label>Gênero
-  <select name="genero_id" required>
-    {% for g in generos %}
-    <option value="{{ g.id }}"
-      {% if filme and filme.genero_id == g.id %}selected{% endif %}>
-      {{ g.nome }}
-    </option>
-    {% endfor %}
-  </select>
-</label>
+    <select name="genero_id" required>
+      {% for g in generos %}
+      <option value="{{ g.id }}"
+        {% if jogo and jogo.genero_id == g.id %}selected{% endif %}>
+        {{ g.nome }}
+      </option>
+      {% endfor %}
+    </select>
+  </label>
+
   <label>Nota
-    <input type="number" step="0.1" name="nota" value="{{ filme.nota if filme else 0 }}">
+    <input type="number" step="0.1" min="0" max="10"
+           name="nota"
+           value="{{ jogo.nota if jogo else 0 }}">
   </label>
+
   <label class="checkbox">
-    <input type="checkbox" name="assistido" {% if filme and filme.assistido %}checked{% endif %}>
-    Assistido
+    <input type="checkbox" name="zerado"
+           {% if jogo and jogo.zerado %}checked{% endif %}>
+    Zerado
   </label>
+
   <button class="btn" type="submit">Salvar</button>
+
 </form>
 {% endblock %}

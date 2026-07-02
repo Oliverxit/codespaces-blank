@@ -2,24 +2,47 @@
 
 {% block conteudo %}
 <div class="grade">
-  {% for filme in filmes %}
+  {% for jogo in jogos %}
   <article class="card">
-    <h2>{{ filme.titulo }}</h2>
-    <p class="meta">{{ filme.diretor }} · {{ filme.ano }}</p>
-    <p class="genero">{{ filme.genero.nome }}</p>
-    <p class="nota">⭐ {{ filme.nota }}</p>
-    <p class="status {{ 'assistido' if filme.assistido else 'nao-assistido' }}">
-      {{ '✅ Assistido' if filme.assistido else '⏳ Não assistido' }}
+    
+    <h2>{{ jogo.titulo }}</h2>
+
+    <p class="meta">
+      {{ jogo.desenvolvedora }} • {{ jogo.ano }}
     </p>
+
+    <p class="plataforma">
+      🎮 {{ jogo.plataforma }}
+    </p>
+
+    <p class="genero">
+      🏷️ {{ jogo.genero.nome }}
+    </p>
+
+    <p class="nota">
+      ⭐ {{ jogo.nota }}
+    </p>
+
+    <p class="status {{ 'zerado' if jogo.zerado else 'nao-zerado' }}">
+      {{ '🏆 Zerado' if jogo.zerado else '🎯 Não zerado' }}
+    </p>
+
     <div class="acoes">
-      <a class="btn" href="/filmes/{{ filme.id }}/editar">Editar</a>
-      <form action="/filmes/{{ filme.id }}/excluir" method="post">
-        <button class="btn btn-perigo" type="submit">Excluir</button>
+      <a class="btn" href="/jogos/{{ jogo.id }}/editar">
+    Editar
+</a>
+
+      <form action="/jogos/{{ jogo.id }}/excluir" method="post">
+        <button class="btn btn-perigo" type="submit">
+          Excluir
+        </button>
       </form>
     </div>
+
   </article>
+
   {% else %}
-  <p>Nenhum filme cadastrado ainda.</p>
+    <p>Nenhum jogo cadastrado ainda.</p>
   {% endfor %}
 </div>
 {% endblock %}
